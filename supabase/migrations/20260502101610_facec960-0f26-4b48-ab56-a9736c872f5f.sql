@@ -1,0 +1,1 @@
+ALTER TABLE public.voice_notes ADD COLUMN transcript text;

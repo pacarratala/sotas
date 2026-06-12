@@ -1,0 +1,17 @@
+# Sotas
+
+> Master Your Time — a focused task, project, and notes workspace with calendar, Pomodoro, AI daily planner, and team collaboration.
+
+Sotas helps individuals and teams organize work across Personal and Work contexts. Capture tasks in an Inbox, plan your day with AI, focus with a built-in Pomodoro timer, take rich notes, and collaborate in shared team workspaces.
+
+## Pages
+
+- [Home](/): Sotas landing page — overview of features and value proposition.
+- [Landing (English)](/en/landing): English-language landing page.
+- [Public Roadmap](/roadmap): Upcoming features, vote and suggest improvements.
+- [Sign in](/auth): Sign in or create an account.
+- [Redeem a Pro key](/redeem): Activate a Sotas Pro license key.
+
+## Optional
+
+- [App](/app): Authenticated workspace (requires sign-in).

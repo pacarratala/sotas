@@ -1,0 +1,529 @@
+/* Tiptap Editor Styles */
+
+.tiptap-editor {
+  min-height: 100px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: hsl(var(--foreground));
+  outline: none;
+}
+
+.tiptap-editor p {
+  margin: 0.25em 0;
+}
+
+.tiptap-editor p.is-editor-empty:first-child::before,
+.tiptap-editor p.is-empty[data-placeholder]:not(:first-child)::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: hsl(var(--muted-foreground) / 0.5);
+  pointer-events: none;
+  height: 0;
+}
+
+/* Headings */
+.tiptap-editor h1 { font-size: 1.25rem; font-weight: 700; margin: 0.75em 0 0.25em; line-height: 1.3; }
+.tiptap-editor h2 { font-size: 1.1rem; font-weight: 650; margin: 0.6em 0 0.2em; line-height: 1.35; }
+.tiptap-editor h3 { font-size: 0.95rem; font-weight: 600; margin: 0.5em 0 0.15em; line-height: 1.4; }
+
+/* Lists */
+.tiptap-editor ul,
+.tiptap-editor ol {
+  padding-left: 1.25rem;
+  margin: 0.35em 0;
+}
+
+.tiptap-editor li { margin: 0.15em 0; }
+.tiptap-editor ul { list-style: disc; }
+.tiptap-editor ol { list-style: decimal; }
+
+/* Task list (checklists) */
+.tiptap-editor ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.tiptap-editor ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.25em 0;
+}
+
+.tiptap-editor ul[data-type="taskList"] li > label {
+  flex-shrink: 0;
+  margin-top: 0.2em;
+}
+
+.tiptap-editor ul[data-type="taskList"] li > label input[type="checkbox"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid hsl(var(--border));
+  border-radius: 4px;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: all 0.15s ease;
+  background: transparent;
+}
+
+.tiptap-editor ul[data-type="taskList"] li > label input[type="checkbox"]:checked {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+}
+
+.tiptap-editor ul[data-type="taskList"] li > label input[type="checkbox"]:checked::after {
+  content: "✓";
+  font-size: 10px;
+  color: hsl(var(--primary-foreground));
+  font-weight: 700;
+}
+
+.tiptap-editor ul[data-type="taskList"] li[data-checked="true"] > div > p {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* Blockquote */
+.tiptap-editor blockquote {
+  border-left: 3px solid hsl(var(--primary) / 0.4);
+  margin: 0.5em 0;
+  padding: 0.25em 0.75em;
+  color: hsl(var(--muted-foreground));
+  font-style: italic;
+}
+
+/* Code inline */
+.tiptap-editor code {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 0.8em;
+  background: hsl(var(--muted));
+  border-radius: 4px;
+  padding: 0.15em 0.35em;
+}
+
+/* Code block */
+.tiptap-editor pre {
+  background: hsl(var(--muted));
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 0.5em 0;
+  overflow-x: auto;
+}
+
+.tiptap-editor pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* Links */
+.tiptap-editor a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.tiptap-editor a:hover {
+  opacity: 0.8;
+}
+
+/* Horizontal rule */
+.tiptap-editor hr {
+  border: none;
+  border-top: 1px solid hsl(var(--border));
+  margin: 0.75em 0;
+}
+
+/* Bubble menu */
+.tiptap-bubble-menu {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: hsl(var(--popover));
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  box-shadow: 0 4px 12px hsl(var(--foreground) / 0.1);
+}
+
+.tiptap-bubble-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.tiptap-bubble-btn:hover {
+  background: hsl(var(--muted));
+}
+
+.tiptap-bubble-btn.is-active {
+  background: hsl(var(--primary) / 0.15);
+  color: hsl(var(--primary));
+}
+
+/* Task link chips */
+.task-link-inline {
+  display: inline;
+}
+
+.task-link-chip {
+  display: inline;
+  background: hsl(var(--primary) / 0.12);
+  color: hsl(var(--primary));
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.task-link-chip:hover {
+  background: hsl(var(--primary) / 0.22);
+  text-decoration: underline;
+}
+
+/* Convert checkbox → task button (hover affordance) */
+.tiptap-convert-task-btn {
+  position: absolute;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--popover));
+  color: hsl(var(--primary));
+  cursor: pointer;
+  box-shadow: 0 2px 6px hsl(var(--foreground) / 0.08);
+  opacity: 0.92;
+  transition: opacity 0.12s, transform 0.12s, background 0.12s;
+}
+.tiptap-convert-task-btn:hover { opacity: 1; transform: scale(1.08); background: hsl(var(--primary) / 0.1); }
+.tiptap-convert-task-btn:disabled { opacity: 0.5; cursor: wait; }
+
+/* Task chip embedded in notes (from converted checkbox) */
+.task-chip-inline { display: inline; }
+.task-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 8px 1px 4px;
+  border-radius: 6px;
+  background: hsl(var(--primary) / 0.08);
+  border: 1px solid hsl(var(--primary) / 0.18);
+  color: hsl(var(--foreground));
+  font-size: 0.85em;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+  vertical-align: baseline;
+  line-height: 1.4;
+}
+.task-chip:hover { background: hsl(var(--primary) / 0.16); border-color: hsl(var(--primary) / 0.3); }
+.task-chip-completed { opacity: 0.6; }
+.task-chip-completed .task-chip-title { text-decoration: line-through; color: hsl(var(--muted-foreground)); }
+.task-chip-missing {
+  background: hsl(var(--muted));
+  border-color: hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+  cursor: default;
+  font-style: italic;
+}
+.task-chip-status {
+  font-size: 0.7em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+  white-space: nowrap;
+}
+.task-chip-status-todo { background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); }
+.task-chip-status-progress { background: hsl(217 91% 60% / 0.18); color: hsl(217 91% 50%); }
+.task-chip-status-hold { background: hsl(38 92% 50% / 0.18); color: hsl(28 80% 45%); }
+.task-chip-status-review { background: hsl(280 70% 60% / 0.18); color: hsl(280 60% 50%); }
+.task-chip-status-done { background: hsl(142 70% 45% / 0.18); color: hsl(142 60% 38%); }
+.task-chip-title { font-weight: 500; }
+.task-chip-due {
+  font-size: 0.75em;
+  color: hsl(var(--muted-foreground));
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide the checkbox when the task item has been converted to a chip */
+li[data-type="taskItem"]:has(.task-chip) > label { display: none; }
+li[data-type="taskItem"]:has(.task-chip) > div { margin-left: 0; }
+
+/* Task link suggestion dropdown */
+.task-link-dropdown {
+  min-width: 220px;
+  max-width: 340px;
+  max-height: 240px;
+  overflow-y: auto;
+  background: hsl(var(--popover));
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  box-shadow: 0 8px 24px hsl(var(--foreground) / 0.12);
+  padding: 4px;
+}
+
+.task-link-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: hsl(var(--foreground));
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background 0.1s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-link-option:hover {
+  background: hsl(var(--muted));
+}
+
+/* Underline */
+.tiptap-editor u { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Strike */
+.tiptap-editor s { text-decoration: line-through; }
+
+/* Bubble menu separator */
+.tiptap-bubble-sep {
+  width: 1px;
+  align-self: stretch;
+  background: hsl(var(--border));
+  margin: 2px 2px;
+}
+
+/* Tables */
+.tiptap-editor .tiptap-table,
+.tiptap-editor table {
+  border-collapse: collapse;
+  margin: 0.75em 0;
+  table-layout: fixed;
+  width: 100%;
+  overflow: hidden;
+}
+.tiptap-editor table td,
+.tiptap-editor table th {
+  border: 1px solid hsl(var(--border));
+  padding: 6px 10px;
+  vertical-align: top;
+  position: relative;
+  min-width: 60px;
+}
+.tiptap-editor table th {
+  background: hsl(var(--muted) / 0.6);
+  font-weight: 600;
+  text-align: left;
+}
+.tiptap-editor table .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--primary) / 0.12);
+  pointer-events: none;
+}
+.tiptap-editor .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: hsl(var(--primary) / 0.5);
+  cursor: col-resize;
+  pointer-events: none;
+}
+.tiptap-editor.resize-cursor { cursor: col-resize; }
+
+/* Slash command menu */
+.slash-menu {
+  min-width: 240px;
+  max-width: 320px;
+  max-height: 320px;
+  overflow-y: auto;
+  background: hsl(var(--popover));
+  border: 1px solid hsl(var(--border));
+  border-radius: 10px;
+  box-shadow: 0 12px 32px hsl(var(--foreground) / 0.14);
+  padding: 4px;
+}
+.slash-menu-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  font-size: 0.8125rem;
+}
+.slash-menu-option.is-selected,
+.slash-menu-option:hover {
+  background: hsl(var(--muted));
+}
+.slash-menu-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: hsl(var(--muted) / 0.6);
+  color: hsl(var(--foreground));
+  flex-shrink: 0;
+}
+.slash-menu-label { display: flex; flex-direction: column; min-width: 0; }
+.slash-menu-title { font-weight: 500; }
+.slash-menu-hint { font-size: 0.7rem; color: hsl(var(--muted-foreground)); }
+
+/* Link popover */
+.link-popover {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  background: hsl(var(--popover));
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  box-shadow: 0 8px 24px hsl(var(--foreground) / 0.12);
+  min-width: 320px;
+}
+.link-popover-input {
+  flex: 1;
+  height: 28px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: hsl(var(--foreground));
+  font-size: 0.8125rem;
+  padding: 0 6px;
+}
+.link-popover-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: none;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.link-popover-btn:hover { opacity: 0.9; }
+.link-popover-btn-danger {
+  background: transparent;
+  color: hsl(var(--destructive));
+  border: 1px solid hsl(var(--border));
+}
+
+/* Top toolbar (Notes editor) */
+.tiptap-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px 6px 3px;
+
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--background) / 0.6);
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(8px);
+}
+
+.tiptap-tb-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.tiptap-tb-btn:hover { background: hsl(var(--muted)); }
+.tiptap-tb-btn.is-active {
+  background: hsl(var(--primary) / 0.15);
+  color: hsl(var(--primary));
+}
+.tiptap-tb-sep {
+  width: 1px;
+  height: 18px;
+  background: hsl(var(--border));
+  margin: 0 4px;
+}
+
+/* Crisper toolbar icons */
+.tiptap-toolbar .tiptap-tb-btn { width: 30px; height: 30px; }
+.tiptap-toolbar svg,
+.tiptap-bubble-menu svg {
+  shape-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Notes-mode (toolbar visible): airy, borderless editor */
+.tiptap-toolbar {
+  background: transparent;
+  border-bottom: 1px solid hsl(var(--border) / 0.6);
+  border-radius: 0;
+}
+.tiptap-toolbar + .ProseMirror,
+.tiptap-toolbar ~ * .tiptap-editor {
+  /* Uniform 10px inner horizontal padding — matches jiraInputCls (px-2.5).
+     Bold button has no padding so its left edge sits exactly at 10px from
+     the wrapper, aligning with the editor text/placeholder. */
+  padding: 1rem 10px 1rem 10px;
+  max-height: none;
+}
+
+
+/* Remove default contenteditable focus outline */
+.tiptap-editor,
+.tiptap-editor:focus,
+.tiptap-editor.ProseMirror-focused,
+.ProseMirror,
+.ProseMirror:focus,
+.ProseMirror-focused {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}

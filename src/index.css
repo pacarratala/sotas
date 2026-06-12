@@ -1,0 +1,536 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Sotas design system – royal blue brand. Charcoal = text only. All colors HSL. */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 6% 10%;            /* charcoal #18181B (text/structure) */
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 6% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 6% 10%;
+
+    /* Midnight marine brand (deep, premium — Linear/Stripe feel)
+       primary #0F1B3D · hover #0A1430 · active #060D22 · accent #2C3E7A
+       tint #ECEFF7 · tint-border #B8C2DF */
+    --primary: 222 61% 15%;              /* #0F1B3D */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 222 65% 11%;        /* #0A1430 */
+    --primary-active: 222 70% 8%;        /* #060D22 */
+    --primary-soft: 222 35% 95%;         /* #ECEFF7 */
+    --primary-muted: 222 35% 80%;        /* #B8C2DF */
+
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 10%;
+
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+
+    --accent: 222 35% 95%;
+    --accent-foreground: 222 61% 18%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 240 5% 90%;
+    --input: 240 5% 90%;
+    --ring: 222 55% 30%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar */
+    --sidebar-background: 240 5% 97%;
+    --sidebar-foreground: 240 5% 26%;
+    --sidebar-primary: 222 61% 15%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 35% 95%;
+    --sidebar-accent-foreground: 222 61% 18%;
+    --sidebar-border: 240 5% 90%;
+    --sidebar-ring: 222 55% 30%;
+
+    /* Bucket header colors */
+    --bucket-today: 222 61% 15%;
+    --bucket-week: 222 50% 35%;
+    --bucket-month: 192 91% 36%;
+    --bucket-someday: 240 4% 46%;
+
+    /* Sotas brand cascade — midnight marine 3-stop (deep → mid → ice) */
+    --brand-1: 222 61% 15%;              /* #0F1B3D midnight */
+    --brand-2: 222 55% 40%;               /* mid navy */
+    --brand-3: 222 60% 82%;               /* ice */
+    --gradient-sotas: linear-gradient(115deg, hsl(var(--brand-1)) 0%, hsl(var(--brand-1)) 35%, hsl(var(--brand-2)) 75%, hsl(var(--brand-3)) 100%);
+    --gradient-sotas-strong: linear-gradient(115deg, hsl(var(--brand-1)) 0%, hsl(220 80% 60%) 60%, hsl(var(--brand-2)) 100%);
+    --shadow-brand: 0 8px 24px -10px hsl(var(--brand-1) / 0.55);
+    --shadow-brand-sm: 0 2px 10px -2px hsl(var(--brand-1) / 0.35);
+  }
+
+  .dark {
+    /* Charcoal #18181B base, royal-blue accent. Links/accents lift to #60A5FA. */
+    --background: 240 6% 10%;            /* #18181B */
+    --foreground: 240 5% 94%;
+    --card: 240 5% 13%;
+    --card-foreground: 240 5% 94%;
+    --popover: 240 5% 14%;
+    --popover-foreground: 240 5% 94%;
+    --primary: 224 64% 45%;              /* lifted marine for dark mode */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 222 70% 58%;
+    --primary-active: 220 80% 70%;
+    --primary-soft: 224 50% 18%;
+    --primary-muted: 224 45% 28%;
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 240 5% 94%;
+    --muted: 240 4% 15%;
+    --muted-foreground: 240 4% 60%;
+    --accent: 221 50% 20%;
+    --accent-foreground: 213 94% 78%;    /* #60A5FA-ish — link/accent text */
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 60% 45%;
+    --success-foreground: 0 0% 100%;
+    --border: 240 4% 22%;
+    --input: 240 4% 22%;
+    --ring: 213 94% 68%;                 /* #60A5FA */
+    --sidebar-background: 240 6% 8%;
+    --sidebar-foreground: 240 5% 78%;
+    --sidebar-primary: 221 83% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 221 50% 18%;
+    --sidebar-accent-foreground: 213 94% 78%;
+    --sidebar-border: 240 4% 20%;
+    --sidebar-ring: 213 94% 68%;
+
+    /* Brand cascade — dark mode (royal blue, lifted) */
+    --brand-1: 221 83% 60%;
+    --brand-2: 217 91% 70%;
+    --brand-3: 213 94% 78%;
+    --gradient-sotas: linear-gradient(115deg, hsl(var(--brand-1)) 0%, hsl(var(--brand-1)) 35%, hsl(var(--brand-2)) 75%, hsl(var(--brand-3)) 100%);
+    --gradient-sotas-strong: linear-gradient(115deg, hsl(var(--brand-1)) 0%, hsl(220 80% 60%) 60%, hsl(var(--brand-2)) 100%);
+    --shadow-brand: 0 8px 24px -10px hsl(var(--brand-1) / 0.6);
+    --shadow-brand-sm: 0 2px 10px -2px hsl(var(--brand-1) / 0.4);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Unified Sotas focus ring — applies to any focusable element that doesn't
+     define its own focus-visible:ring/outline. Components that already set
+     their own ring (e.g. shadcn primitives) keep precedence via specificity. */
+  :where(button, a, [role="button"], [role="tab"], [role="menuitem"], [role="option"],
+         input, textarea, select, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid hsl(var(--brand-1));
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px hsl(var(--brand-1) / 0.18);
+    transition: box-shadow 120ms ease, outline-color 120ms ease;
+  }
+
+  /* Dark mode: lift the glow */
+  .dark :where(button, a, [role="button"], [role="tab"], [role="menuitem"], [role="option"],
+               input, textarea, select, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    box-shadow: 0 0 0 4px hsl(var(--brand-1) / 0.28);
+  }
+
+  /* Branded selection color */
+  ::selection {
+    background-color: hsl(var(--brand-1) / 0.25);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  /* Shared vertical rhythm for stacked rows (task lists, sidebar tree, sections).
+     Single source of truth — tweak here to propagate everywhere. */
+  :root {
+    --list-row-gap: 0.25rem; /* 4px — matches Tailwind space-y-1 used in Inbox/List */
+  }
+  .list-rhythm > * + * {
+    margin-top: var(--list-row-gap);
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 3px;
+  }
+
+  /* Responsive shell — safe-area-aware padding helpers.
+     Use env(safe-area-inset-*) to respect notches and home indicators. */
+  .safe-top    { padding-top: env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  .safe-left   { padding-left: env(safe-area-inset-left); }
+  .safe-right  { padding-right: env(safe-area-inset-right); }
+  .safe-x      { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
+  /* Dynamic viewport height — prevents mobile address-bar overflow bugs.
+     Prefer .h-dvh over h-screen for any full-height container. */
+  .h-dvh      { height: 100dvh; }
+  .min-h-dvh  { min-height: 100dvh; }
+  .max-h-dvh  { max-height: 100dvh; }
+
+  /* Keyboard-aware utilities. The --keyboard-inset variable is published by
+     useGlobalKeyboardInsetVar() in AppLayout and reflects the live virtual
+     keyboard height (0px on desktop / when no keyboard is shown). */
+  .pb-keyboard { padding-bottom: var(--keyboard-inset, 0px); }
+  .bottom-keyboard { bottom: var(--keyboard-inset, 0px); }
+
+  /* Text overflow guards — prevent long titles, URLs, project names from
+     causing horizontal page scroll on mobile. */
+  .break-anywhere { overflow-wrap: anywhere; word-break: break-word; }
+  .truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Gesture-safety: opt-in classes for swipe-prone areas so they don't
+     conflict with the browser's edge swipe-back. */
+  .touch-pan-y { touch-action: pan-y; }
+  .touch-pan-x { touch-action: pan-x; }
+}
+
+/* ── Touch-device fallback: reveal hover-only actions ──────────────────────
+   Anything tagged with .hover-action is hidden by default and revealed on
+   hover on pointer-capable devices. On touch-only devices (no hover), make
+   them always visible so users can actually reach them. */
+@media (hover: none) {
+  .hover-action,
+  [data-hover-action] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  /* Broad fallback: any element using Tailwind's `group-hover:opacity-100`
+     pattern is, by intent, a "reveal on hover" affordance. On touch devices
+     force it visible so the action is reachable without a hover. Also
+     neutralises the common `group-hover:max-h-*` and `group-hover:scale-x-100`
+     reveal patterns used across TaskCard, sidebar, checklist, time log, etc. */
+  [class*="group-hover:opacity-100"] {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  [class*="group-hover:max-h-"] {
+    max-height: none !important;
+  }
+  [class*="group-hover:scale-x-100"] {
+    transform: scaleX(1) !important;
+  }
+}
+
+/* ── Notes / editor content: contain wide elements on mobile ──────────────
+   Tables inside Tiptap must scroll horizontally within their container
+   rather than push the page. Long words/URLs wrap. */
+.ProseMirror,
+.tiptap-content,
+[data-tiptap-editor] {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.ProseMirror table,
+.tiptap-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.ProseMirror pre,
+.tiptap-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.ProseMirror img,
+.tiptap-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── Global mobile safeguards ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  html, body {
+    overflow-x: hidden;
+  }
+  /* Prevent iOS auto-zoom on input focus (font-size must be ≥ 16px). */
+  input, textarea, select {
+    font-size: max(16px, 1rem);
+  }
+  /* Smooth momentum scrolling + contain scroll chaining so the page body
+     never fights an inner scroll container. Adds safe-area bottom padding
+     so the last item isn't trapped behind the home indicator. */
+  [class*="overflow-y-auto"],
+  [class*="overflow-auto"] {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scroll-padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+}
+
+
+@layer components {
+  .akiflow-bucket-header {
+    @apply flex items-center gap-2 text-[13px] font-semibold text-foreground;
+  }
+  .akiflow-add-task {
+    @apply flex items-center gap-2 w-full px-3 py-2 rounded-md border border-dashed border-border text-sm text-muted-foreground hover:border-primary/40 hover:text-foreground hover:bg-primary-soft/40 transition-colors;
+  }
+  .akiflow-task-card {
+    @apply relative flex items-center gap-2 pl-3 pr-1 py-1.5 min-h-[36px] rounded-md bg-muted/50 dark:bg-muted/70 border border-transparent transition-all duration-150 ease-out overflow-visible hover:border-border hover:shadow-sm cursor-pointer;
+  }
+
+  /* Shared palette/picker primitives (Command Bar + Move-to picker) */
+  .sotas-kbd {
+    @apply inline-flex items-center justify-center min-w-[18px] h-[18px] px-1.5 rounded-[3px] bg-background border border-border/60 text-[10px] font-mono leading-none text-muted-foreground;
+  }
+  .sotas-section-heading {
+    @apply flex items-center gap-1.5 px-3 pt-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-muted-foreground;
+  }
+  .sotas-row {
+    @apply flex items-center gap-2 px-2.5 py-1.5 mx-1 rounded text-sm cursor-pointer hover:bg-secondary;
+  }
+  .sotas-row[data-selected="true"] {
+    @apply bg-accent text-accent-foreground hover:bg-accent;
+  }
+  .sotas-row-tag {
+    @apply inline-flex items-center gap-1 text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-secondary text-muted-foreground;
+  }
+
+  /* Sotas brand surfaces — diagonal cascade echoing the logo */
+  .bg-sotas { background-image: var(--gradient-sotas); }
+  .bg-sotas-strong { background-image: var(--gradient-sotas-strong); }
+  .text-sotas {
+    background: var(--gradient-sotas-strong);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-brand { box-shadow: var(--shadow-brand); }
+  .shadow-brand-sm { box-shadow: var(--shadow-brand-sm); }
+  .btn-sotas {
+    background-image: var(--gradient-sotas-strong);
+    background-size: 200% 100%;
+    background-position: 0% 0%;
+    color: hsl(var(--primary-foreground));
+    transition: background-position 0.5s ease, box-shadow 0.25s ease, transform 0.15s ease;
+  }
+  .btn-sotas:hover { background-position: 100% 0%; box-shadow: var(--shadow-brand); }
+  .btn-sotas:active { transform: translateY(1px); }
+  /* Diagonal 3-bar accent — used as a brand strip */
+  .sotas-accent-bar {
+    background: linear-gradient(90deg,
+      hsl(var(--brand-1)) 0 22%,
+      transparent 22% 28%,
+      hsl(var(--brand-2)) 28% 50%,
+      transparent 50% 56%,
+      hsl(var(--brand-3)) 56% 78%,
+      transparent 78% 100%);
+    transform: skewX(-18deg);
+  }
+
+  /* Sotas logo states — apply to <img src={sotasLogo}> for crisp interactive feel.
+     - Crisp rendering: prevents blur on small/HiDPI sizes after recoloration.
+     - Hover: subtle midnight glow + lift.
+     - Active: press-down.
+     - Loading: soft midnight pulse (use .logo-loading alongside). */
+  .logo-crisp {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+  .logo-interactive {
+    transition: transform 0.18s ease, filter 0.25s ease, box-shadow 0.25s ease;
+    border-radius: 22%;
+  }
+  .logo-interactive:hover {
+    transform: translateY(-1px) scale(1.03);
+    filter: drop-shadow(0 4px 12px hsl(var(--brand-1) / 0.35));
+  }
+  .logo-interactive:active {
+    transform: translateY(0) scale(0.98);
+    filter: drop-shadow(0 2px 6px hsl(var(--brand-1) / 0.5));
+  }
+  @keyframes logo-pulse-midnight {
+    0%, 100% { filter: drop-shadow(0 0 0 hsl(var(--brand-1) / 0)); opacity: 0.9; }
+    50%      { filter: drop-shadow(0 0 14px hsl(var(--brand-1) / 0.55)); opacity: 1; }
+  }
+  .logo-loading {
+    animation: logo-pulse-midnight 1.4s ease-in-out infinite;
+  }
+  @keyframes tour-pulse {
+    0%, 100% {
+      box-shadow: 0 0 0 2px hsl(var(--brand-2) / 0.9), 0 0 0 6px hsl(var(--brand-2) / 0.2), 0 0 24px hsl(var(--brand-2) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 0 2px hsl(var(--brand-2) / 1), 0 0 0 10px hsl(var(--brand-2) / 0.3), 0 0 40px hsl(var(--brand-2) / 0.55);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo-interactive, .logo-loading { animation: none; transition: none; }
+  }
+}
+
+/* Task completion micro-animations */
+@keyframes task-check {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.4); }
+  60% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+.animate-task-check {
+  animation: task-check 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes task-done-flash {
+  0% { background-color: transparent; }
+  30% { background-color: hsl(var(--success) / 0.08); }
+  100% { background-color: transparent; }
+}
+.animate-task-done {
+  animation: task-done-flash 0.9s ease-out;
+}
+
+/* Sidebar nav micro-animations — premium tab transitions */
+@keyframes nav-bar-in {
+  0%   { transform: scaleY(0.2) translateX(-2px); opacity: 0; }
+  60%  { transform: scaleY(1.15) translateX(0); opacity: 1; }
+  100% { transform: scaleY(1) translateX(0); opacity: 1; }
+}
+@keyframes nav-icon-in {
+  0%   { transform: scale(0.7) rotate(-8deg); opacity: 0.4; }
+  60%  { transform: scale(1.18) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1.1) rotate(0); opacity: 1; }
+}
+@keyframes nav-badge-pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  55%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-nav-bar  { animation: nav-bar-in 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both; transform-origin: center; }
+.animate-nav-icon { animation: nav-icon-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.animate-nav-badge{ animation: nav-badge-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* Route view transition — premium fade + slide */
+@keyframes route-in {
+  0%   { opacity: 0; transform: translateY(8px) scale(0.992); filter: blur(2px); }
+  60%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.animate-route-in {
+  animation: route-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity, filter;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-route-in { animation: none; }
+}
+
+/* Guided tour (driver.js) — match Sotas design system */
+.sotas-tour-popover {
+  --djs-bg: hsl(var(--card));
+  --djs-fg: hsl(var(--card-foreground));
+  --djs-border: hsl(var(--border));
+}
+.driver-popover.sotas-tour-popover {
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--card-foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 8px 30px -6px hsl(var(--primary) / 0.15) !important;
+  padding: 1rem 1.25rem !important;
+}
+.driver-popover.sotas-tour-popover .driver-popover-title {
+  font-family: 'Jura', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 1rem !important;
+  color: hsl(var(--foreground)) !important;
+}
+.driver-popover.sotas-tour-popover .driver-popover-description {
+  font-size: 0.8125rem !important;
+  line-height: 1.5 !important;
+  color: hsl(var(--muted-foreground)) !important;
+}
+.driver-popover.sotas-tour-popover .driver-popover-progress-text {
+  color: hsl(var(--muted-foreground)) !important;
+  font-size: 0.6875rem !important;
+}
+.driver-popover.sotas-tour-popover button.driver-popover-next-btn {
+  background: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+  border: none !important;
+  border-radius: 0.5rem !important;
+  font-size: 0.8125rem !important;
+  padding: 0.375rem 0.875rem !important;
+  text-shadow: none !important;
+}
+.driver-popover.sotas-tour-popover button.driver-popover-prev-btn {
+  background: transparent !important;
+  color: hsl(var(--muted-foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 0.5rem !important;
+  font-size: 0.8125rem !important;
+  padding: 0.375rem 0.875rem !important;
+  text-shadow: none !important;
+}
+.driver-popover.sotas-tour-popover button.driver-popover-close-btn {
+  color: hsl(var(--muted-foreground)) !important;
+}
+.driver-popover.sotas-tour-popover .driver-popover-arrow-side-left {
+  border-left-color: hsl(var(--card)) !important;
+}
+.driver-popover.sotas-tour-popover .driver-popover-arrow-side-right {
+  border-right-color: hsl(var(--card)) !important;
+}
+.driver-popover.sotas-tour-popover .driver-popover-arrow-side-top {
+  border-top-color: hsl(var(--card)) !important;
+}
+.driver-popover.sotas-tour-popover .driver-popover-arrow-side-bottom {
+  border-bottom-color: hsl(var(--card)) !important;
+}
+
+/* Counter flash animation for task count badges */
+@keyframes counter-flash {
+  0% { background-color: hsl(var(--primary) / 0.25); color: hsl(var(--primary)); }
+  100% { background-color: transparent; color: inherit; }
+}
+.counter-flash {
+  animation: counter-flash 0.6s ease-out;
+}
+
+/* Onboarding tour: soft accent ring around the highlighted target. */
+.tour-target {
+  position: relative;
+  box-shadow:
+    0 0 0 2px hsl(var(--primary) / 0.6),
+    0 0 0 6px hsl(var(--primary) / 0.15);
+  border-radius: 10px;
+  transition: box-shadow 220ms ease;
+}
+

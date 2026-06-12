@@ -1,0 +1,1 @@
+ALTER TABLE public.time_entries ADD COLUMN project_id uuid DEFAULT NULL;

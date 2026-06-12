@@ -1,0 +1,1 @@
+ALTER TABLE public.notes ADD COLUMN workspace text NOT NULL DEFAULT 'personal';

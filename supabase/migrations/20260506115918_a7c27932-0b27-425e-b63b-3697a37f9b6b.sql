@@ -1,0 +1,1 @@
+ALTER TABLE public.notes ADD COLUMN project_id uuid DEFAULT NULL;

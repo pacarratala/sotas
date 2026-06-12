@@ -1,0 +1,1 @@
+ALTER TABLE public.tasks ADD COLUMN recurrence text NOT NULL DEFAULT 'none';

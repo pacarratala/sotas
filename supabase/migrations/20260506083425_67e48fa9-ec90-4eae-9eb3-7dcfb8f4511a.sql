@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Authenticated users can upload voice recordings" ON storage.objects;

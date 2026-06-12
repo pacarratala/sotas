@@ -1,0 +1,1 @@
+ALTER TABLE public.time_entries ALTER COLUMN task_id DROP NOT NULL;

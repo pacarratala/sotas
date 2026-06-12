@@ -1,0 +1,3 @@
+
+ALTER TABLE public.notes ADD COLUMN archived BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE public.notes ADD COLUMN archived_at TIMESTAMP WITH TIME ZONE;

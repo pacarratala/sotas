@@ -1,0 +1,10 @@
+project_id = "zabyfwcxmopijtqseccp"
+
+[functions.admin-elevate]
+verify_jwt = true
+
+[functions.admin-action]
+verify_jwt = true
+
+[functions.redeem-pro-key]
+verify_jwt = true
